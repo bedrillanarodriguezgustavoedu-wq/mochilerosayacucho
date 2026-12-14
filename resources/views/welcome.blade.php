@@ -75,11 +75,6 @@
                         {{ $featuredPackage->destination?->name ?? 'Viaje '.$siteSettings->site_name }}@if ($featuredPackage->destination && $featuredPackage->destination->country !== $featuredPackage->destination->name){{ ', '.$featuredPackage->destination->country }}@endif
                         <span aria-hidden="true">·</span> {{ $featuredPackage->duration_days }} días
                     </p>
-                    <div class="trip-card-price">
-                        <span>Desde</span>
-                        <strong>${{ number_format((float) $featuredPackage->price, 0) }} USD</strong>
-                        <small>por persona</small>
-                    </div>
                     <a class="trip-card-link" href="{{ route('packages.show', ['package' => $featuredPackage->slug]) }}">
                         Descubrir este viaje <span aria-hidden="true">→</span>
                     </a>
@@ -154,10 +149,6 @@
                             </div>
                             <p class="latest-trip-description">{{ $package->summary ?: $package->description ?: 'Consulta los detalles de este viaje con nuestro equipo.' }}</p>
                             <footer class="latest-trip-footer">
-                                <div>
-                                    <span>Desde</span>
-                                    <strong>${{ number_format((float) $package->price, 2) }} <small>USD</small></strong>
-                                </div>
                                 @if ($whatsappReservationUrl)
                                     <a class="latest-trip-reserve" href="{{ $whatsappReservationUrl }}" target="_blank" rel="noopener noreferrer">Reservar por WhatsApp</a>
                                 @else

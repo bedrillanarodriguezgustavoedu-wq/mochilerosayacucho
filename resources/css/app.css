@@ -86,9 +86,6 @@ img { display: block; width: 100%; }
 .trip-card-eyebrow span { font-size: 16px; }
 .hero-trip-card h2 { margin: 22px 0 8px; font-family: Georgia, serif; font-size: 30px; font-weight: 400; line-height: 1.15; }
 .trip-card-location { margin: 0; color: #806b79; font-size: 12px; line-height: 1.6; }
-.trip-card-price { display: flex; align-items: baseline; gap: 7px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #f0dfe8; }
-.trip-card-price span, .trip-card-price small { color: #806b79; font-size: 11px; }
-.trip-card-price strong { color: #a51657; font-size: 19px; }
 .trip-card-link { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding: 13px 16px; border-radius: 9px; background: #f9eaf1; color: #a51657; font-size: 12px; font-weight: 700; }
 .trip-card-link:hover { background: #f3d9e6; }
 
@@ -132,10 +129,7 @@ img { display: block; width: 100%; }
 .latest-trip-facts > span { display: inline-flex; align-items: center; gap: 5px; }
 .latest-trip-facts > span > span { color: #ca4e75; font-size: 13px; }
 .latest-trip-description { display: -webkit-box; min-height: 76px; margin: 12px 0 14px; overflow: hidden; color: #667487; font-size: 12px; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
-.latest-trip-footer { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #edf0f3; }
-.latest-trip-footer > div > span { display: block; color: #778393; font-size: 11px; }
-.latest-trip-footer strong { color: #378a2f; font-size: 17px; white-space: nowrap; }
-.latest-trip-footer strong small { font-size: 10px; }
+.latest-trip-footer { display: flex; align-items: end; justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #edf0f3; }
 .latest-trip-reserve { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; border-radius: 6px; background: #ed710c; padding: 0 14px; color: #fff; font-size: 12px; font-weight: 750; box-shadow: 0 2px 5px rgba(174, 76, 8, .2); transition: background .2s, transform .2s; }
 .latest-trip-reserve:hover { transform: translateY(-1px); background: #d45e06; }
 .latest-trip-reserve:focus-visible, .latest-trip-content h3 a:focus-visible { outline: 2px solid #1f4d8f; outline-offset: 3px; }

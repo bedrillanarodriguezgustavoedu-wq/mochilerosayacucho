@@ -42,7 +42,7 @@ class PublicSiteTest extends TestCase
         $response->assertSee('Andes eternos');
         $response->assertSee('Una aventura entre montañas.');
         $response->assertSee('Hasta 12 personas');
-        $response->assertSee('$950.00');
+        $response->assertDontSee('$950.00');
         $response->assertDontSee('Paquete en borrador');
         $response->assertDontSee('Galería de destinos');
         $response->assertDontSee('Postales para tu próxima');
@@ -154,6 +154,7 @@ class PublicSiteTest extends TestCase
         $response->assertOk();
         $response->assertSee('Paquete destacado antiguo');
         $response->assertSee(route('packages.show', ['package' => $featuredPackage->slug]), false);
+        $response->assertDontSee('$800 USD');
         $response->assertDontSee('Viaje 1');
         foreach (range(2, 7) as $number) {
             $response->assertSee('Viaje '.$number);
