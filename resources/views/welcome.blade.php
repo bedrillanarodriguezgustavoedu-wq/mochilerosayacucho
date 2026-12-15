@@ -4,7 +4,7 @@
 @section('meta_description', $siteSettings->seo_description ?: 'Explora destinos, compara paquetes de viaje y solicita una reserva con el equipo de '.$siteSettings->site_name.'.')
 
 @section('content')
-    <header class="hero" id="inicio">
+    <header class="hero {{ $siteSettings->show_hero_text ? '' : 'hero-without-text' }} {{ $siteSettings->show_hero_card ? '' : 'hero-without-card' }}" id="inicio">
         <div class="announcement-bar">
             <div class="container announcement-inner">
                 <span class="announcement-dot" aria-hidden="true"></span>
@@ -27,16 +27,12 @@
         </div>
         @include('partials.public-navigation')
 
-        @php
-            $firstHeroSlide = $heroSlides->first();
-            $hasVisibleOverlayText = (bool) ($firstHeroSlide?->show_overlay_text);
-            $hasVisibleFeaturedCard = (bool) ($firstHeroSlide?->show_featured_card);
-        @endphp
-        <div class="hero-content container {{ $hasVisibleOverlayText === false && $hasVisibleFeaturedCard === false ? 'is-image-only' : '' }}">
+        <div class="hero-content container">
+            @if ($siteSettings->show_hero_text)
             <div class="hero-copy-block">
                 @if ($heroSlides->isNotEmpty())
                     @foreach ($heroSlides as $slide)
-                        <article class="hero-copy-slide {{ $loop->first ? 'is-active' : '' }} {{ $slide->show_overlay_text ? '' : 'is-hidden-by-setting' }}" data-hero-copy data-show-text="{{ $slide->show_overlay_text ? '1' : '0' }}" data-show-card="{{ $slide->show_featured_card ? '1' : '0' }}">
+                        <article class="hero-copy-slide {{ $loop->first ? 'is-active' : '' }}" data-hero-copy>
                             <p class="eyebrow"><span></span> {{ $slide->eyebrow ?: 'Viajes pensados para ti' }}</p>
                             <h1>{!! nl2br(e($slide->title)) !!}</h1>
                             @if ($slide->subtitle)
@@ -71,8 +67,10 @@
                     <span><strong>02</strong> Solicitud sin compromiso</span>
                 </div>
             </div>
+            @endif
 
-            <aside class="hero-trip-card {{ $hasVisibleFeaturedCard ? '' : 'is-hidden-by-setting' }}" id="hero-trip-card" aria-label="Paquete recomendado" data-hero-card>
+            @if ($siteSettings->show_hero_card)
+            <aside class="hero-trip-card" id="hero-trip-card" aria-label="Paquete recomendado">
                 <p class="trip-card-eyebrow"><span aria-hidden="true">✦</span> Un viaje para inspirarte</p>
                 @if ($featuredPackage)
                     <h2>{{ $featuredPackage->name }}</h2>
@@ -91,6 +89,7 @@
                     </a>
                 @endif
             </aside>
+            @endif
         </div>
     </header>
 

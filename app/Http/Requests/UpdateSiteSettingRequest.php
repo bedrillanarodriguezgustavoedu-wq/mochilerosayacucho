@@ -44,6 +44,8 @@ class UpdateSiteSettingRequest extends FormRequest
             'footer_text' => ['nullable', 'string', 'max:1000'],
             'primary_color' => ['required', 'regex:/\A#[0-9A-Fa-f]{6}\z/'],
             'accent_color' => ['required', 'regex:/\A#[0-9A-Fa-f]{6}\z/'],
+            'show_hero_text' => ['nullable', 'boolean'],
+            'show_hero_card' => ['nullable', 'boolean'],
         ];
     }
 }

@@ -164,6 +164,23 @@
             </div>
         </section>
 
+        <section class="admin-settings-card" aria-labelledby="banner-options-title">
+            <div class="admin-settings-card-heading">
+                <h2 id="banner-options-title">Contenido de los banners</h2>
+                <p>Estas opciones afectan a todos los banners publicados en la página principal.</p>
+            </div>
+            <div class="admin-settings-fields">
+                <label class="admin-setting-checkbox">
+                    <input type="checkbox" name="show_hero_text" value="1" @checked(old('show_hero_text', $settings->show_hero_text))>
+                    Mostrar títulos, textos y botones
+                </label>
+                <label class="admin-setting-checkbox">
+                    <input type="checkbox" name="show_hero_card" value="1" @checked(old('show_hero_card', $settings->show_hero_card))>
+                    Mostrar el cuadro de viaje recomendado
+                </label>
+            </div>
+        </section>
+
         <section class="admin-settings-card" aria-labelledby="site-colors-title">
             <div class="admin-settings-card-heading">
                 <h2 id="site-colors-title">Colores principales</h2>

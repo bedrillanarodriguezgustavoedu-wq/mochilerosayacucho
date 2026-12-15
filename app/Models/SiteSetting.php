@@ -27,6 +27,8 @@ class SiteSetting extends Model
         'footer_text',
         'primary_color',
         'accent_color',
+        'show_hero_text',
+        'show_hero_card',
     ];
 
     protected $attributes = [
@@ -34,7 +36,17 @@ class SiteSetting extends Model
         'tagline' => 'Viajes que dejan huella.',
         'primary_color' => '#35142b',
         'accent_color' => '#e00078',
+        'show_hero_text' => true,
+        'show_hero_card' => true,
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'show_hero_text' => 'boolean',
+            'show_hero_card' => 'boolean',
+        ];
+    }
 
     public function resolvedLogoUrl(): ?string
     {

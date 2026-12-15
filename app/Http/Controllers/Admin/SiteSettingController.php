@@ -29,6 +29,8 @@ class SiteSettingController extends Controller
         $adminLogoFile = $request->file('admin_logo_file');
         $removeLogo = $request->boolean('remove_logo');
         $removeAdminLogo = $request->boolean('remove_admin_logo');
+        $attributes['show_hero_text'] = $request->boolean('show_hero_text');
+        $attributes['show_hero_card'] = $request->boolean('show_hero_card');
         $oldLogoPath = $settings->logo_path;
         $oldAdminLogoPath = $settings->admin_logo_path;
 

@@ -56,12 +56,15 @@ img { display: block; width: 100%; }
 .menu-toggle { display: none; }
 
 .hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .7fr); align-items: center; gap: 72px; padding-top: 82px; padding-bottom: 112px; }
-.hero-content.is-image-only { grid-template-columns: 1fr; }
-.hero-content.is-image-only .hero-copy-block,
-.hero-content.is-image-only .hero-trip-card { display: none; }
+.hero-without-text .hero-content { grid-template-columns: 1fr minmax(300px, .7fr); }
+.hero-without-text .hero-copy-block { display: none; }
+.hero-without-text .hero-trip-card { justify-self: start; }
+.hero-without-card .hero-content { grid-template-columns: minmax(0, 1fr); }
+.hero-without-card .hero-trip-card { display: none; }
+.hero-without-card .hero-copy-block { max-width: 760px; }
+.hero-without-card.hero-without-text .hero-content { min-height: 520px; }
 .hero-copy-block { max-width: 700px; }
 .hero-copy-slide { display: none; }
-.hero-copy-slide.is-hidden-by-setting { display: none !important; }
 .hero-copy-slide.is-active { display: block; animation: hero-copy-left .75s ease both; }
 .hero-slider-controls { display: flex; gap: 8px; margin-top: 24px; }
 .hero-slider-controls button { width: 28px; height: 3px; border: 0; border-radius: 999px; background: rgba(255,255,255,.42); cursor: pointer; transition: width .25s, background .25s; }
