@@ -391,6 +391,8 @@ class AdminAccessTest extends TestCase
             'image_url' => 'https://example.com/banner.jpg',
             'sort_order' => 2,
             'is_published' => '1',
+            'show_overlay_text' => '1',
+            'show_featured_card' => '1',
         ]);
 
         $slide = HeroSlide::query()->where('title', 'Descubre Perú')->firstOrFail();
@@ -400,6 +402,8 @@ class AdminAccessTest extends TestCase
             'title' => 'Descubre Perú',
             'sort_order' => 2,
             'is_published' => true,
+            'show_overlay_text' => true,
+            'show_featured_card' => true,
         ]);
     }
 
@@ -412,6 +416,7 @@ class AdminAccessTest extends TestCase
             'title' => 'Banner subido',
             'sort_order' => 1,
             'is_published' => '1',
+            'show_overlay_text' => '1',
             'image_file' => UploadedFile::fake()->create('banner.png', 1, 'image/png'),
         ]);
 

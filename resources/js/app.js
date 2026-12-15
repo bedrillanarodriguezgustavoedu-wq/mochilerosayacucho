@@ -104,6 +104,8 @@ updateReservationEstimate();
 const heroMediaSlides = [...document.querySelectorAll('[data-hero-slide]')];
 const heroCopySlides = [...document.querySelectorAll('[data-hero-copy]')];
 const heroDots = [...document.querySelectorAll('[data-hero-dot]')];
+const heroTripCard = document.querySelector('[data-hero-card]');
+const heroContent = document.querySelector('.hero-content');
 
 if (heroMediaSlides.length > 1 || heroCopySlides.length > 1) {
     let currentHeroSlide = 0;
@@ -124,6 +126,16 @@ if (heroMediaSlides.length > 1 || heroCopySlides.length > 1) {
         heroCopySlides.forEach((slide, index) => {
             slide.classList.toggle('is-active', index === normalizedIndex);
         });
+        if (heroTripCard && heroCopySlides[normalizedIndex]) {
+            const showCard = heroCopySlides[normalizedIndex].dataset.showCard === '1';
+            heroTripCard.classList.toggle('is-hidden-by-setting', !showCard);
+        }
+        if (heroContent) {
+            const activeCopy = heroCopySlides[normalizedIndex];
+            const showText = activeCopy?.dataset.showText === '1';
+            const showCard = activeCopy?.dataset.showCard === '1';
+            heroContent.classList.toggle('is-image-only', !showText && !showCard);
+        }
         heroDots.forEach((dot, index) => {
             dot.classList.toggle('is-active', index === normalizedIndex);
             dot.setAttribute('aria-current', index === normalizedIndex ? 'true' : 'false');

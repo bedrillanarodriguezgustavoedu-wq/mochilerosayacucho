@@ -169,6 +169,7 @@ class PublicSiteTest extends TestCase
             'image_url' => 'https://example.com/aventura.jpg',
             'sort_order' => 9,
             'is_published' => true,
+            'show_overlay_text' => true,
         ]);
 
         $response = $this->get(route('home', ['banner' => $selectedSlide->id]));

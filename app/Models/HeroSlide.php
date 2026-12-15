@@ -17,6 +17,8 @@ class HeroSlide extends Model
         'image_path',
         'sort_order',
         'is_published',
+        'show_overlay_text',
+        'show_featured_card',
     ];
 
     public function resolvedImageUrl(): ?string
@@ -33,6 +35,8 @@ class HeroSlide extends Model
         return [
             'sort_order' => 'integer',
             'is_published' => 'boolean',
+            'show_overlay_text' => 'boolean',
+            'show_featured_card' => 'boolean',
         ];
     }
 }

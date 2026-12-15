@@ -126,6 +126,8 @@ class HeroSlideController extends Controller
             'image_path' => $imagePath,
             'image_url' => $imageUrl,
             'is_published' => $request->boolean('is_published'),
+            'show_overlay_text' => $request->boolean('show_overlay_text'),
+            'show_featured_card' => $request->boolean('show_featured_card'),
         ];
     }
 

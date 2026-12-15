@@ -27,11 +27,16 @@
         </div>
         @include('partials.public-navigation')
 
-        <div class="hero-content container">
+        @php
+            $firstHeroSlide = $heroSlides->first();
+            $hasVisibleOverlayText = (bool) ($firstHeroSlide?->show_overlay_text);
+            $hasVisibleFeaturedCard = (bool) ($firstHeroSlide?->show_featured_card);
+        @endphp
+        <div class="hero-content container {{ $hasVisibleOverlayText === false && $hasVisibleFeaturedCard === false ? 'is-image-only' : '' }}">
             <div class="hero-copy-block">
                 @if ($heroSlides->isNotEmpty())
                     @foreach ($heroSlides as $slide)
-                        <article class="hero-copy-slide {{ $loop->first ? 'is-active' : '' }}" data-hero-copy>
+                        <article class="hero-copy-slide {{ $loop->first ? 'is-active' : '' }} {{ $slide->show_overlay_text ? '' : 'is-hidden-by-setting' }}" data-hero-copy data-show-text="{{ $slide->show_overlay_text ? '1' : '0' }}" data-show-card="{{ $slide->show_featured_card ? '1' : '0' }}">
                             <p class="eyebrow"><span></span> {{ $slide->eyebrow ?: 'Viajes pensados para ti' }}</p>
                             <h1>{!! nl2br(e($slide->title)) !!}</h1>
                             @if ($slide->subtitle)
@@ -67,7 +72,7 @@
                 </div>
             </div>
 
-            <aside class="hero-trip-card" id="hero-trip-card" aria-label="Paquete recomendado">
+            <aside class="hero-trip-card {{ $hasVisibleFeaturedCard ? '' : 'is-hidden-by-setting' }}" id="hero-trip-card" aria-label="Paquete recomendado" data-hero-card>
                 <p class="trip-card-eyebrow"><span aria-hidden="true">✦</span> Un viaje para inspirarte</p>
                 @if ($featuredPackage)
                     <h2>{{ $featuredPackage->name }}</h2>

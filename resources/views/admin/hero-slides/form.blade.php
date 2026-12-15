@@ -76,6 +76,19 @@
                 Publicado en el inicio
             </label>
 
+            <fieldset class="grid gap-3 rounded-lg border border-slate-200 p-4">
+                <legend class="px-1 text-sm font-semibold">Contenido visible sobre la imagen</legend>
+                <label class="flex items-center gap-2 text-sm">
+                    <input type="checkbox" name="show_overlay_text" value="1" @checked(old('show_overlay_text', $slide->exists ? $slide->show_overlay_text : false))>
+                    Mostrar título, subtítulo y botones
+                </label>
+                <label class="flex items-center gap-2 text-sm">
+                    <input type="checkbox" name="show_featured_card" value="1" @checked(old('show_featured_card', $slide->exists ? $slide->show_featured_card : false))>
+                    Mostrar cuadro destacado
+                </label>
+                <small class="text-slate-600">Estas opciones permiten mantener cada banner como una imagen limpia.</small>
+            </fieldset>
+
             <button class="rounded-lg bg-emerald-900 px-4 py-3 font-semibold text-white hover:bg-emerald-800" type="submit">Guardar banner</button>
         </form>
     </div>
