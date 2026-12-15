@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
     @php
+        $siteSettings ??= \App\Models\SiteSetting::query()->find(1) ?? new \App\Models\SiteSetting;
         $defaultSeoTitle = $siteSettings->seo_title ?: trim($siteSettings->site_name.' | '.$siteSettings->tagline, ' |');
         $defaultSeoDescription = $siteSettings->seo_description ?: 'Explora destinos, compara paquetes y planea tu próximo viaje con '.$siteSettings->site_name.'.';
     @endphp
